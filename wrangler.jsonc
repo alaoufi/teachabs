@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // مشروع مستقل عن alaoufi-services، في نفس حساب Cloudflare
+  "name": "jahiz",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "jahiz", "database_id": "7ad1eed0-9e39-4bcc-a0cd-7cff2332a646" }
+  ],
+  // يصدر العنوان وشهادته تلقائيًا عند أول نشر
+  "routes": [{ "pattern": "jahiz.alaoufi.me", "custom_domain": true }],
+  "vars": { "APP_URL": "https://jahiz.alaoufi.me" },
+  // السر الوحيد المطلوب: ADMIN_KEY، يُضاف من لوحة Cloudflare
+  "keep_vars": true,
+  "observability": { "enabled": true }
+}
